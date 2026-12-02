@@ -932,6 +932,14 @@ Run `/config` to open a dedicated sidebar configuration screen inside the CLI, g
 
 Session and memory import commands accept the semantic JSONL interchange format, making it possible to bring saved session history or memory entries into Copilot CLI from an external export rather than starting from scratch.
 
+### Concise Transcript, Session Resume, and Assisted Permissions
+
+- **Concise transcript**: By default, each run of tool calls folds into a single row, and calls waiting for approval are shown as awaiting approval rather than running. Interrupted sub-agent and tool calls show as cancelled, not failed.
+- **Session resume**: Terminals that support the Program Resume Protocol (OSC 7577) automatically resume saved local sessions when they restart. In the prompt, press Up to recall prompts you cancelled with Ctrl+C before they were sent.
+- **Assisted Permissions**: The assisted approval mode can skip confirmation for eligible local Git commits that contain only changes Copilot made with its file tools in the current session. It never auto-approves actions matching an explicit enterprise `permissions.ask` rule, which always require human approval.
+- **Changing directories**: Use `/cd` to switch folders mid-session; trusting the new folder loads its MCP servers and repository hooks. Enable the *Change session directory* tool in `/settings` to let the agent do this itself.
+- **Spending limits**: `--max-ai-credits` stops model requests once a session reaches its AI credit limit, including in ACP mode.
+
 ### Command-Line Parsing
 
 Command-line parsing is handled by a Rust-based grammar that mirrors what the CLI actually parses, which also generates shell completions directly from that grammar — so `copilot <TAB>` offers root flags alongside subcommands, and each subcommand only shows its own options. See [Compatibility and Migration Notes](#compatibility-and-migration-notes) for behavior changes from the previous Commander-based parser.
