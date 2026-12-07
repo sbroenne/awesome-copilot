@@ -217,6 +217,10 @@ Some MCP servers require authentication to connect to protected resources. GitHu
 
 Copilot CLI can sign in to MCP servers using a **Client ID Metadata Document (CIMD)** for OAuth, an alternative to Dynamic Client Registration where the client's identity is published as a metadata document at a URL instead of being registered ahead of time with the authorization server.
 
+### Faster Tool Availability Across Workspaces
+
+Set `workspaceIndependent: true` on an eligible local MCP server in your MCP config to make its tools available faster when you move between workspaces. Use it only for servers whose tools don't depend on the current workspace.
+
 ## How Agents Use MCP Tools
 
 When an agent declares an MCP server in its `tools` array, Copilot can invoke that server's capabilities during conversation:
