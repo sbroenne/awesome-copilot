@@ -515,6 +515,8 @@ copilot --name "auth-refactor"          # start a session with a given name
 copilot --resume="auth-refactor"        # resume that session by name
 ```
 
+To list local or remote sessions without opening the interactive CLI, run `copilot sessions list` (add `--json` for script-friendly output).
+
 The `/session delete` command removes sessions you no longer need:
 
 ```
