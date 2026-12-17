@@ -932,6 +932,10 @@ Run `/config` to open a dedicated sidebar configuration screen inside the CLI, g
 
 Session and memory import commands accept the semantic JSONL interchange format, making it possible to bring saved session history or memory entries into Copilot CLI from an external export rather than starting from scratch.
 
+### Reasoning Summaries and Audio Attachments
+
+Use the `reasoningSummary` setting to choose automatic, concise, detailed, or no reasoning summaries in Copilot CLI. With models that support audio input (such as GPT-6.3 Astra), you can attach WAV, MP3, M4A, WebM, and Ogg recordings to prompts. If your current model is retired or disabled for your account, the CLI switches you to an available model, and organizations can configure new sessions to prefer your saved model over the organization default.
+
 ### Command-Line Parsing
 
 Command-line parsing is handled by a Rust-based grammar that mirrors what the CLI actually parses, which also generates shell completions directly from that grammar — so `copilot <TAB>` offers root flags alongside subcommands, and each subcommand only shows its own options. See [Compatibility and Migration Notes](#compatibility-and-migration-notes) for behavior changes from the previous Commander-based parser.
