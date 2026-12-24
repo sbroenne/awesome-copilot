@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-12-24
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -191,6 +191,10 @@ my-monorepo/
 ```
 
 When you work inside `packages/api/`, Copilot loads configuration from `packages/api/.github/`, then `packages/.github/` (if it exists), then the root `.github/`. This layered discovery ensures the right context is active no matter where in the repository you're working.
+
+### Project `.copilot/` Directory
+
+In trusted workspaces, Copilot CLI also loads project skills from `.copilot/skills/` and MCP servers from `.copilot/mcp-config.json`.
 
 ### Personal Skills Directory
 
@@ -575,6 +579,14 @@ The `/cd` command changes the working directory for the current session. The wor
 
 This is useful when you have multiple backgrounded sessions each focused on a different project directory.
 
+Use `/add-dir` to give Copilot access to a folder outside your current project. Add `--save` (or choose to save on an eligible permission prompt) to keep that access for future sessions in the same repository. Review saved folders with `/list-dirs` and revoke access with `/remove-dir`:
+
+```
+/add-dir ../shared-library --save
+/list-dirs
+/remove-dir ../shared-library
+```
+
 The `/worktree` command (also aliased `/move`) creates a new git worktree and switches into it, moving any uncommitted changes along. This lets you start working on a parallel branch without leaving your current terminal session:
 
 ```
@@ -950,6 +962,8 @@ This section collects settings and behaviors that **changed or were renamed** in
 - **Auto allow-all mode requires experimental mode.** The previous `AUTO_APPROVAL` environment variable approach was removed in favor of `/experimental on` (or `--experimental`) plus `/allow-all auto`.
 - **Ctrl+D no longer queues messages.** It now uses its default terminal behavior; use **Ctrl+Q** or **Ctrl+Enter** to queue a message instead.
 - **The CLI's command-line parser was rewritten** (moving off Commander to a Rust-based grammar). As a result, some error and help wording changed, `copilot login --host` now works correctly, and `--max-autopilot-continues` no longer accepts scientific notation as a value.
+- **Invalid settings are reported.** As of v1.0.129, a malformed `settings.json` produces an actionable error, and non-interactive runs exit instead of silently ignoring it. Check your settings file if a script or CI job starts failing after an upgrade.
+- **Computer Use is off by default under MCP sandboxing.** As of v1.0.129, when MCP sandboxing is enabled, built-in Computer Use is disabled. To run it unsandboxed, opt in with `sandbox.computerUseBypass` or the `/sandbox` dialog.
 - **Model availability changes over time.** The model picker periodically retires older models; if a model you previously pinned in a custom agent or config disappears from `/model`, switch to a current model or a [family alias](#model-picker) instead.
 
 ## Common Questions
