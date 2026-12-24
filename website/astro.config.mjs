@@ -66,6 +66,31 @@ const workshopRedirects = Object.fromEntries(
   }),
 );
 
+const firstStepsRedirects = Object.fromEntries(
+  ["", "es-es", "ja-jp", "ko-kr", "pt-br", "zh-cn"].map((locale) => {
+    const prefix = `/${locale ? `${locale}/` : ""}learning-hub/copilot-workshops/first-steps/copilot-app/`;
+    return [`${prefix}12-review/`, `${prefix}13-review/`];
+  }),
+);
+
+const cliLessonRenames = {
+  "2-custom-instructions": "4-custom-instructions",
+  "3-generating-code": "3-agent-modes",
+  "4-mcp": "6-mcp-playwright",
+  "6-custom-agents": "7-qa-agent",
+  "7-slash-commands": "9-cli-power-tools",
+  "8-review": "10-review",
+};
+const cliRedirects = Object.fromEntries(
+  ["", "es-es", "ja-jp", "ko-kr", "pt-br", "zh-cn"].flatMap((locale) => {
+    const prefix = `/${locale ? `${locale}/` : ""}learning-hub/copilot-workshops/cli/`;
+    return Object.entries(cliLessonRenames).map(([previous, current]) => [
+      `${prefix}${previous}/`,
+      `${prefix}${current}/`,
+    ]);
+  }),
+);
+
 // https://astro.build/config
 export default defineConfig({
   site,
@@ -119,6 +144,8 @@ export default defineConfig({
   integrations: [react(), sitemap(), pagefindResources()],
   redirects: {
     ...workshopRedirects,
+    ...firstStepsRedirects,
+    ...cliRedirects,
     "/samples/": "/learning-hub/cookbook/",
     "/hooks/": "https://github.com/github/awesome-copilot/tree/main/hooks",
     "/workflows/": "https://github.com/github/awesome-copilot/tree/main/workflows",
