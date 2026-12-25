@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-22
+lastUpdated: 2026-12-25
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -191,6 +191,8 @@ my-monorepo/
 ```
 
 When you work inside `packages/api/`, Copilot loads configuration from `packages/api/.github/`, then `packages/.github/` (if it exists), then the root `.github/`. This layered discovery ensures the right context is active no matter where in the repository you're working.
+
+In trusted workspaces, Copilot CLI also loads project skills from `.copilot/skills/` and MCP servers from `.copilot/mcp-config.json`. Use `.github/skills/` for skills you want other Copilot surfaces to find too.
 
 ### Personal Skills Directory
 
@@ -575,6 +577,14 @@ The `/cd` command changes the working directory for the current session. The wor
 
 This is useful when you have multiple backgrounded sessions each focused on a different project directory.
 
+To give Copilot access to a folder outside the working directory, use `/add-dir`. Add `--save` to keep that access for future sessions in the same repository (some permission prompts offer this too):
+
+```
+/add-dir ../shared-library --save
+/list-dirs                        # view saved folders
+/remove-dir ../shared-library     # revoke access
+```
+
 The `/worktree` command (also aliased `/move`) creates a new git worktree and switches into it, moving any uncommitted changes along. This lets you start working on a parallel branch without leaving your current terminal session:
 
 ```
@@ -837,6 +847,8 @@ These flags apply only to the current invocation — your persisted sandbox pref
 
 **Sandbox network isolation**: On macOS and Linux, sandboxed commands cannot reach services running on your own machine, including a server the sandboxed command itself starts on `127.0.0.1`. This means test suites that bind a local port will fail inside the sandbox. Turn on **Allow local network** in `/sandbox` to restore access to localhost. On Linux, sandboxing also requires `slirp4netns`, `nsenter`, `iptables`, `ip6tables`, `iptables-restore`, and `ip6tables-restore` on `PATH` — install these if sandboxed commands start failing to launch. Additionally, Linux sandboxes restrict network egress to the configured HTTP(S) proxy when one is set; this proxy mode requires `slirp4netns`, `util-linux` 2.35+, `iptables`, and `/dev/net/tun` access.
 
+**Computer Use and MCP sandboxing**: When MCP sandboxing is enabled, the built-in Computer Use capability is disabled by default. To run it unsandboxed, opt in with the `sandbox.computerUseBypass` setting or from the `/sandbox` dialog.
+
 The `--attachment` flag (available in prompt mode, `-p`) lets you attach files — images or native documents — to the initial prompt in non-interactive mode:
 
 **Browser-based OAuth login**: `copilot login` defaults to the browser (web) flow on local interactive terminals. A browser tab opens, you authenticate with GitHub, and the CLI is authorized without typing a device code. On remote or headless terminals (SSH sessions, CI), device code remains the default. You can force a specific flow with `--web-flow` or `--device-code`, or choose interactively with the `/login` command:
@@ -950,6 +962,8 @@ This section collects settings and behaviors that **changed or were renamed** in
 - **Auto allow-all mode requires experimental mode.** The previous `AUTO_APPROVAL` environment variable approach was removed in favor of `/experimental on` (or `--experimental`) plus `/allow-all auto`.
 - **Ctrl+D no longer queues messages.** It now uses its default terminal behavior; use **Ctrl+Q** or **Ctrl+Enter** to queue a message instead.
 - **The CLI's command-line parser was rewritten** (moving off Commander to a Rust-based grammar). As a result, some error and help wording changed, `copilot login --host` now works correctly, and `--max-autopilot-continues` no longer accepts scientific notation as a value.
+- **Malformed `settings.json` now fails non-interactive runs.** Instead of silently ignoring invalid JSON, Copilot CLI shows an error (and warns about invalid settings). Validate settings files used in CI and scripts.
+- **Sandboxed processes can't use the host SSH agent.** Check any sandboxed workflow that relied on SSH agent forwarding, such as Git over SSH.
 - **Model availability changes over time.** The model picker periodically retires older models; if a model you previously pinned in a custom agent or config disappears from `/model`, switch to a current model or a [family alias](#model-picker) instead.
 
 ## Common Questions
