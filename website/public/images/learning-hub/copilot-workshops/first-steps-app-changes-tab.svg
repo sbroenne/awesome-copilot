@@ -61,8 +61,7 @@
 .art .accent { fill: var(--purple-bright); }
 .art .ok { fill: var(--green); }
 .art .bad { fill: #f85149; }
-.art .inv { fill: #fff; }
-</style><rect class="plate" x="0.5" y="0.5" width="639" height="249" rx="12"/>
+.art .inv { fill: #fff; }</style><rect class="plate" x="0.5" y="0.5" width="639" height="249" rx="12"/>
 <rect class="win " x="20" y="18" width="600" height="26" rx="7"/><circle class="dot red" cx="36" cy="31" r="4"/><circle class="dot amber" cx="50" cy="31" r="4"/><circle class="dot green" cx="64" cy="31" r="4"/><text class="t-xs mut" x="320" y="35" text-anchor="middle">space-quiz · session</text>
 <rect class="panel" x="20" y="44" width="600" height="188"/>
 <rect class="rail" x="380" y="44" width="240" height="188"/>

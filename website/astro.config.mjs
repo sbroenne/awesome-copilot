@@ -56,15 +56,31 @@ const workshopLessonRenames = {
   "7-canvases": "9-canvases",
   "8-review": "10-review",
 };
+const cliLessonRenames = {
+  "2-custom-instructions": "4-custom-instructions",
+  "3-generating-code": "3-agent-modes",
+  "4-mcp": "6-mcp-playwright",
+  "6-custom-agents": "7-qa-agent",
+  "7-slash-commands": "9-cli-power-tools",
+  "8-review": "10-review",
+};
 const workshopRedirects = Object.fromEntries(
   ["", "es-es", "ja-jp", "ko-kr", "pt-br", "zh-cn"].flatMap((locale) => {
-    const prefix = `/${locale ? `${locale}/` : ""}learning-hub/copilot-workshops/app/`;
-    return Object.entries(workshopLessonRenames).map(([previous, current]) => [
-      `${prefix}${previous}/`,
-      `${prefix}${current}/`,
-    ]);
+    const prefix = `/${locale ? `${locale}/` : ""}learning-hub/copilot-workshops/`;
+    return Object.entries({
+      app: workshopLessonRenames,
+      cli: cliLessonRenames,
+    }).flatMap(([harness, renames]) =>
+      Object.entries(renames).map(([previous, current]) => [
+        `${prefix}${harness}/${previous}/`,
+        `${prefix}${harness}/${current}/`,
+      ]),
+    );
   }),
 );
+// Localized copies of this lesson still exist, so only English is redirected.
+workshopRedirects["/learning-hub/copilot-workshops/first-steps/copilot-app/12-review/"] =
+  "/learning-hub/copilot-workshops/first-steps/copilot-app/13-review/";
 
 // https://astro.build/config
 export default defineConfig({
